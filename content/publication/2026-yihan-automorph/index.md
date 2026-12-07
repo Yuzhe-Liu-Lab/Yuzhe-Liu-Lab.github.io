@@ -14,6 +14,10 @@ doi: "10.1007/s10439-026-04174-x"
 links:
   - name: Source Document
     url: "https://link.springer.com/10.1007/s10439-026-04174-x"
+  - name: Brain-RBF on GitHub
+    url: "https://github.com/Yuzhe-Liu-Lab/Brain-RBF"
+  - name: FE Simulation Pipeline on GitHub
+    url: "https://github.com/Yuzhe-Liu-Lab/FE_head_impact_simulations_Public"
 
 publishDate: "2026-05-22T00:00:00Z"
 
