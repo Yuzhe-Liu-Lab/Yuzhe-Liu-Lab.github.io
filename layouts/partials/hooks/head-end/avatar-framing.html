@@ -1,0 +1,28 @@
+{{ $portraits := slice
+  (dict "page" "/authors/杜箫宇" "file" "avatar.jpg" "background" "#d4d8d5" "padding" "0")
+  (dict "page" "/authors/张馨月" "file" "avatar.jpg" "background" "#d6d3d4" "padding" "0")
+  (dict "page" "/authors/王阳" "file" "avatar.png" "background" "#fff" "padding" "12px")
+}}
+{{ $current := .RelPermalink }}
+{{ range $portraits }}
+  {{ $settings := . }}
+  {{ with site.GetPage .page }}
+    {{ $profile := .RelPermalink }}
+    {{ if or (eq $current $profile) (eq $current (relURL "people/")) }}
+      {{ with .Resources.GetMatch $settings.file }}
+        {{ $photo := .Fit "540x540 webp" }}
+        <style>
+          img.avatar[src^="{{ $profile }}"] {
+            content: url("{{ $photo.RelPermalink }}");
+            box-sizing: border-box;
+            aspect-ratio: 1;
+            height: auto;
+            object-fit: contain;
+            background-color: {{ $settings.background }};
+            padding: {{ $settings.padding }};
+          }
+        </style>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
